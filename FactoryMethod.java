@@ -2,7 +2,9 @@
 // it use runtime polymorphism to work 
 
 abstract  class Animal{
-    abstract public String sound();
+    abstract public String sound(){
+        return "Animal Sound"
+    };
 }
   class Dog extends Animal{
      public String sound(){
@@ -39,8 +41,9 @@ abstract class AnimalCreator{
 
 public class FactoryMethod{
 
+    // ctrl+shift+v for better view of md file
         public static void main(String []args){
-            AnimalCreator d=new DogCreator(); // here is follow liskov substituion principal
+            AnimalCreator d=new CatCreator(); // here is follow liskov substituion principal
             //  as parent class can be replaced by subclass like Dogcreator or Catcretor
             // ex: AnimalCreator d=new AnimalCreator() ; replaced by two subclass but remember sibling class can't replace 
             // each other this doesn't comes under liskov substitution principle.
