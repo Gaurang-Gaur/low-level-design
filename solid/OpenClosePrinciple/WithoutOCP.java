@@ -14,7 +14,7 @@ package solid.OpenClosePrinciple;
 // add interface payment
 }
 
-class PaymentService {
+class PaymentService1 {
     // Payment p=new UpiPayment() ; NOTE:Payment is access here as interface default is package public .
 
     public void pay(String type) {
