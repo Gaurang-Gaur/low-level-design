@@ -12,10 +12,16 @@ class FactoryMethodWithDI {
         //2. Loose coupling: The class doesn't know how dependencies are created.
         //3. Testability: Inject mock implementations during unit testing.
         //4. Maintainability: Changes to concrete implementations are less likely to affect the service.
-        VehicleService v= new VehicleService(new Car()); //  here dependency is car
-         VehicleService b= new VehicleService(new Bus());// here dependency is bus
-        v.drive();
-        b.drive();
+        // VehicleService v= new VehicleService(new Car()); //  here dependency is car
+        //  VehicleService b= new VehicleService(new Bus());// here dependency is bus
+        // v.drive();
+        // b.drive();
+
+        Vehicle vehicle = VehicleFactory.createVehicle("car");
+
+        VehicleService service = new VehicleService(vehicle);
+
+        service.drive();
     }
 
 }
@@ -66,3 +72,25 @@ class VehicleService {
         vehicle.start();
     }
 }
+
+class VehicleFactory{
+    public static Vehicle createVehicle(String type) {
+
+        if (type.equals("car")) {
+            return new Car();
+        }
+
+        if (type.equals("bus")) {
+            return new Bus();
+        }
+
+        throw new IllegalArgumentException("Invalid vehicle");
+    }
+}
+// Concept	                Responsibility
+// DIP  	                High-level modules depend on abstractions
+// Factory	                Encapsulates object creation
+// Dependency Injection	    Supplies dependencies from outside
+// Factory + DIP	        Factory creates concrete objects but returns abstractions
+
+// NOTE: Still is voilates the open close principle 

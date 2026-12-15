@@ -2,9 +2,7 @@
 // it use runtime polymorphism to work 
 
 abstract  class Animal{
-    abstract public String sound(){
-        return "Animal Sound"
-    };
+    abstract public String sound();
 }
   class Dog extends Animal{
      public String sound(){

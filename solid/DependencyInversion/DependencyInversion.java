@@ -1,0 +1,64 @@
+package solid.DependencyInversion;
+
+ class DependencyInversion {
+    
+     public static void main(String args[]){
+        // we can inject different implementations
+        // No modification is vehicle service class
+        // What are the actual benefits of DI?
+        //1. Flexibility: Swap implementations without changing the dependent class.
+        //2. Loose coupling: The class doesn't know how dependencies are created.
+        //3. Testability: Inject mock implementations during unit testing.
+        //4. Maintainability: Changes to concrete implementations are less likely to affect the service.
+        VehicleService v= new VehicleService(new Car()); //  here dependency is car
+         VehicleService b= new VehicleService(new Bus());// here dependency is bus
+        v.drive();
+        b.drive();
+    }
+}
+interface Vehicle{
+    public void start();
+}
+
+// lower module
+class Car implements Vehicle{
+    @Override
+    public void start(){
+        System.out.println("car started");
+    }
+}
+
+class Bus implements Vehicle{
+    @Override
+    public void start(){
+        System.out.println("Bus started");
+    }
+}
+
+// higher module =VehicleService.
+// No implementation of interface but it's still dependency as it using the 
+// variable of type Vehicle
+// Absolutely YES.
+
+// VehicleService depends on Vehicle because:
+// - It declares a variable of type Vehicle.
+// - Its constructor accepts a Vehicle.
+// - Its drive() method calls vehicle.start().
+// Dependency does not mean implementing an interface. 
+// Using a type in your class is also a dependency.
+
+        
+
+class VehicleService {
+
+    public Vehicle vehicle;
+    // "Dependency Injection is a design technique in which a class receives its required dependencies from outside rather than creating them itself. 
+    // This reduces tight coupling and makes the code more flexible, reusable, and testable."
+    // inshort : "DI means a class doesn't create its own dependencies; it receives them from outside."
+    public VehicleService(Vehicle v){ // this is dependency injection 
+        vehicle=v;
+    }
+    public void drive(){
+        vehicle.start();
+    }
+}
