@@ -6,10 +6,10 @@ package FactoryMethodWithDI;
 // - Replacing Car with Bike requires modifying VehicleService. voilation of openclose principle (ocp)
 // - High coupling.
 }
-class VechicleService{
-    private car=new Car();
+// class VechicleService{
+//     private car=new Car();
 
-    public drive(){
-        car.start();
-    }
-}
+//     public drive(){
+//         car.start();
+//     }
+// }
